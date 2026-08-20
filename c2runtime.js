@@ -15433,6 +15433,7 @@ function Md(a) {
     f.qa = function() {
         this.na || (this.ga = new Image,
         this.ga.idtkLoadDisposed = !0,
+        this.ga.crossOrigin = "anonymous",
         this.ga.src = this.kk,
         this.i.qk.push(this.ga),
         this.ba = null)
