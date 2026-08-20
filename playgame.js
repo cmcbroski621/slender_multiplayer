@@ -124,7 +124,10 @@
                 const s = document.createElement('script');
                 s.setAttribute('src', src);
                 s.onload = resolve;
-                s.onerror = reject;
+                s.onerror = function (e) {
+                    console.error('Failed to load script:', src);
+                    reject(e);
+                };
                 s.async = false;
                 document.body.appendChild(s);
             });
