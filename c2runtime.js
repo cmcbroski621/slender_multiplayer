@@ -13633,7 +13633,7 @@ function U(a) {
             a.Xp.length = 0;
             a.Ug = {};
             a.i.trigger(U.prototype.D.Lw, a);
-            a.i.Oj && b && a.Ol.postMessage("start")
+            a.i.Oj && b && a.Ol && a.Ol.postMessage("start")
         }
         ,
         this.ea.onsignallingleave = function() {
@@ -13736,13 +13736,9 @@ function U(a) {
             -1 < c && a.mk.splice(c, 1);
             a.ea.removeObjectId(d)
         }),
-        this.Ol = new Worker("waker.js"),
-        this.Ol.addEventListener("message", function(b) {
-            "tick" === b.data && a.i.Oj && a.i.Ob(!0)
-        }, !1),
-        this.Ol.postMessage(""));
+        void 0);
         this.i.gx(function(b) {
-            p && a.ea.isHost() && (b ? a.Ol.postMessage("start") : a.Ol.postMessage("stop"))
+            p && a.ea.isHost() && a.Ol && (b ? a.Ol.postMessage("start") : a.Ol.postMessage("stop"))
         });
         this.i.xI(this)
     }
